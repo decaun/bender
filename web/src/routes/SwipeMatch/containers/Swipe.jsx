@@ -41,9 +41,11 @@ class SwipeMatch extends Component {
                   <Button onClick={right}>Accept</Button>
                 </div>
               )}
-              onAfterSwipe={() =>
-                this.props.RestAction().then(this.props.SwipeAction())
-              } //forceUpdate refreshes component before 3rd state
+              onAfterSwipe={() => {
+                this.props.SwipeAction();
+                // RestReducer records the failure; don't leave it unhandled
+                this.props.RestAction().catch(() => {});
+              }}
             >
               <Card
                 url={

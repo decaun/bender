@@ -13,7 +13,9 @@ class Message(faust.Record):
     author: str
 
 
-messages_topic = app.topic('messages', value_type=Message)
+# internal=True makes faust create the topic if it doesn't exist yet; otherwise a
+# consumer started before the first message would silently never receive any
+messages_topic = app.topic('messages', value_type=Message, internal=True, partitions=1)
 
 @app.agent(messages_topic)
 async def greet(messages):
